@@ -1,0 +1,40 @@
+[
+  {
+    "name": "sba_hubzone_firms",
+    "description": "HUBZone-certified small businesses in a U.S. state or territory, from the U.S. Small Business Administration's certified-business search. Answers questions like 'which HUBZone firms are in Vermont', 'list HUBZone certified contractors in Newport VT with their UEI' and 'how many HUBZone companies does Guam have'. Returns the total for the state and, per firm, legal name, trade name, UEI, CAGE code, city, county, ZIP, primary NAICS code, year established, and the HUBZone certification date and expiry. Optional city and naics (a code or its leading digits, matched on every NAICS code the firm lists) narrow the list; sort is name or newest certification. Only certifications active at the time of the call are listed. Honest limit: HUBZone only (8(a), women-owned and veteran-owned certifications are not covered), one state per call, and the firm's own contact details are not returned. No firms for a filter returns no_match=true with the state total.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "description": "State or territory, two-letter code or full name, e.g. \"VT\" or \"Vermont\"."
+        },
+        "city": {
+          "type": "string",
+          "description": "Keep firms in this city, e.g. \"Newport\"."
+        },
+        "naics": {
+          "type": "string",
+          "description": "Keep firms listing a NAICS code that starts with these digits, e.g. \"541\" or \"541330\"."
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "name",
+            "newest"
+          ],
+          "description": "name (default) or newest certification first."
+        },
+        "limit": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 500,
+          "description": "How many firms to return, 1 to 500. Default 50."
+        }
+      },
+      "required": [
+        "state"
+      ]
+    }
+  }
+]

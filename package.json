@@ -1,0 +1,33 @@
+{
+  "name": "@pipeworx/mcp-sba-certified-firms",
+  "version": "0.1.0",
+  "description": "U.S. Small Business Administration certified small businesses MCP: firms with an active HUBZone certification, by state. Keyless, read live, nothing stored.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./tools.json": "./tools.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mcp-sba-certified-firms": "bin/cli.js"
+  },
+  "files": ["bin/", "lib/", "tools.json", "server.json"],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "pipeworx", "sba-certified-firms"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pipeworx-io/mcp-sba-certified-firms.git"
+  },
+  "mcpName": "io.github.pipeworx-io/sba-certified-firms",
+  "pipeworx": {
+    "mode": "gateway",
+    "slug": "sba-certified-firms",
+    "gatewaySlug": "sba-certified-firms",
+    "sourceHash": "v1-e6bb2119c9479fadec8f1a546a87d725ed17f2a45634a08b929ff025ad975191",
+    "sourceCommit": "d01242f5ef0fafe3d62f0ea91722f92d9e440678"
+  }
+}
